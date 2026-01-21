@@ -1,16 +1,39 @@
 import streamlit as st
 from pypdf import PdfReader
 from dotenv import load_dotenv
+import os
 
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
-from langchain_ollama import ChatOllama
 
+# =============================
+# CONFIG
+# =============================
+USE_OLLAMA = False  # True = Local Ollama | False = OpenAI (for deployment)
 
 # Load environment variables
 load_dotenv()
 
+# =============================
+# LLM SETUP
+# =============================
+if USE_OLLAMA:
+    from langchain_ollama import ChatOllama
+    llm = ChatOllama(
+        model="llama3",
+        temperature=0
+    )
+else:
+    from langchain.chat_models import ChatOpenAI
+    llm = ChatOpenAI(
+        model_name="gpt-3.5-turbo",
+        temperature=0
+    )
+
+# =============================
+# STREAMLIT UI
+# =============================
 st.set_page_config(page_title="Chat with Multiple PDFs", layout="wide")
 st.title("📄 Chat with Multiple PDFs (LLM + FAISS)")
 
@@ -47,7 +70,6 @@ if uploaded_files:
     )
 
     chunks = text_splitter.split_text(text)
-
     st.write(f"Number of text chunks: {len(chunks)}")
 
     # -----------------------------
@@ -60,15 +82,7 @@ if uploaded_files:
     st.write(f"Documents in vector store: {len(vector_store.docstore._dict)}")
 
     # -----------------------------
-    # STEP 5: Load LLM
-    # -----------------------------
-    llm = ChatOllama(
-    model="llama3",
-    temperature=0
-)
-
-    # -----------------------------
-    # STEP 6: Ask Question
+    # STEP 5: Ask Question
     # -----------------------------
     st.subheader("Ask a question from the PDFs")
     user_question = st.text_input("Enter your question")
