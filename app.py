@@ -95,7 +95,7 @@ Question:
 {user_question}
 """
 
-        response = llm.predict(prompt)
+        response = llm.invoke(prompt)
 
         st.subheader("Answer")
-        st.write(response)
+        st.write(response.content)
