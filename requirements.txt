@@ -1,13 +1,12 @@
 streamlit
 pypdf
 python-dotenv
-
+faiss-cpu
+sentence-transformers
+openai
 langchain
 langchain-community
+langchain-text-splitters
 langchain-openai
 
-sentence-transformers
-faiss-cpu
-
-openai
 
