@@ -3,11 +3,8 @@ pypdf
 python-dotenv
 faiss-cpu
 sentence-transformers
-openai
+
 langchain
 langchain-community
-langchain-text-splitters
 langchain-openai
-
-
-
+langchain-text-splitters
